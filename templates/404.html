@@ -4,15 +4,11 @@
 404 | {{ config.title }}
 {% endblock title %}
 
-{% block header_menu %}
-{{ menu_macros::menu_for(config=config, current_item="") }}
-{% endblock header_menu %}
-
 {% block content %}
-<div class="post post--404">
+<div class="e404">
   <span class="e404__code">404</span>
-  <h1 class="e404__title">{% block heading %}فایل پیدا نشد{% endblock heading %}</h1>
-  <p class="e404__msg">{% block message %}این صفحه وجود ندارد یا جابه‌جا شده است.{% endblock message %}</p>
-  <a class="post__more" href="{{ config.base_url | safe }}">بازگشت به خانه <span aria-hidden="true">←</span></a>
+  <h1 class="e404__title">{% block heading %}صفحه پیدا نشد{% endblock heading %}</h1>
+  <p class="e404__msg">{% block message %}این آدرس وجود ندارد یا جابه‌جا شده است.{% endblock message %}</p>
+  <a class="pgn" href="{{ config.base_url | safe }}">بازگشت به خانه</a>
 </div>
 {% endblock content %}

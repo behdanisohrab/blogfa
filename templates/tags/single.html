@@ -1,16 +1,24 @@
 {% extends "index.html" %}
 
 {%- block title -%}
-{% set title = "Tag: " ~ term.name %}
-{{ title_macros::title(page_title=title, main_title=config.title) }}
+#{{ term.name }} | {{ config.title }}
 {%- endblock -%}
 
 {% block content %}
-    <div class="post post--single" style="--i: 1">
+    <div class="post-single">
         <h1 class="post__title post__title--single" dir="auto">#{{ term.name }}</h1>
 
-        <a class="tag__back" href="{{ config.base_url | trim_end_matches(pat='/') | safe }}/tags/">[همه برچسب‌ها]</a>
+        <a class="tag__back" href="{{ config.base_url | trim_end(pat='/') | safe }}/tags/">همه برچسب‌ها</a>
 
-        {{ post_macros::list_posts(pages=term.pages) }}
+        <ul class="post__list">
+        {%- for p in term.pages %}
+            {%- if not p.draft %}
+            <li>
+                <span class="date" dir="ltr">{{ p.date | date(format="%Y-%m-%d") }}</span>
+                <a class="title" href="{{ p.permalink | safe }}">{{ p.title }}</a>
+            </li>
+            {%- endif %}
+        {%- endfor %}
+        </ul>
     </div>
 {% endblock content %}

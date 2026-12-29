@@ -1,11 +1,11 @@
 {% extends "index.html" %}
 
 {%- block title -%}
-{{ title_macros::title(page_title="برچسب‌ها", main_title=config.title) }}
+برچسب‌ها | {{ config.title }}
 {%- endblock -%}
 
 {% block content %}
-    <div class="post post--single" style="--i: 1">
+    <div class="post-single">
         <h1 class="post__title post__title--single">برچسب‌ها</h1>
 
         <ul class="tag__list">

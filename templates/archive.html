@@ -1,15 +1,31 @@
 {% extends "index.html" %}
 
 {%- block title -%}
-{{ title_macros::title(page_title=page.title, main_title=config.title) }}
+آرشیو | {{ config.title }}
 {%- endblock -%}
 
 {% block content %}
-    <div class="post post--single" style="--i: 1">
-        <h1 class="post__title post__title--single">{{ page.title }}</h1>
+    <div class="post-single">
+        <h1 class="post__title post__title--single">آرشیو نوشته‌ها</h1>
 
-        {% set section = get_section(path="_index.md") %}
+        {% set archive_section = get_section(path="_index.md") %}
 
-        {{ post_macros::list_posts(pages=section.pages) }}
+        <ul class="post__list">
+        {%- for p in archive_section.pages %}
+            {%- if not p.draft %}
+            <li>
+                <span class="date" dir="ltr">{{ p.date | date(format="%Y-%m-%d") }}</span>
+                <a class="title" href="{{ p.permalink | safe }}">{{ p.title }}</a>
+                {%- if p.taxonomies and p.taxonomies.tags %}
+                <span class="post__tags">
+                    {%- for tag in p.taxonomies.tags %}
+                    <a class="post__tag" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}" dir="auto">#{{ tag }}</a>
+                    {%- endfor %}
+                </span>
+                {%- endif %}
+            </li>
+            {%- endif %}
+        {%- endfor %}
+        </ul>
     </div>
 {% endblock content %}

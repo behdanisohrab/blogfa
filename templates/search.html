@@ -1,11 +1,11 @@
 {% extends "index.html" %}
 
 {%- block title -%}
-{{ title_macros::title(page_title=page.title, main_title=config.title) }}
+{{ page.title }} | {{ config.title }}
 {%- endblock -%}
 
 {% block content %}
-    <article class="post post--single" style="--i: 1">
+    <article class="post-single">
         <h1 class="post__title post__title--single">{{ page.title }}</h1>
 
         <div class="search">

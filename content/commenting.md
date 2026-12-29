@@ -26,4 +26,4 @@ author="سهراب بهدانی"
 <meta name="fediverse:creator" content="@sohrab@bsd.cafe">
 </div>
 
-{{ comments(id="114060192051779824") }}
+{{ <comments id="114060192051779824" /> }}

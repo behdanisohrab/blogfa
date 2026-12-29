@@ -13,7 +13,6 @@ taxonomies = [
 ]
 
 compile_sass = true
-theme = "terminal"
 
 minify_html = true
 
@@ -49,9 +48,7 @@ index_format = "fuse_json"
 
 
 [extra]
-accent_color = "green"
 comment = true
-background_color = "green"
 author = "سهراب بهدانی"
 #copyright_html = "هستند &nbsp;<b>CC-BY-SA</b>  تمامی مطالب این وبگاه تحت اجازه‌نامه"
 

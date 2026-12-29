@@ -1,8 +1,9 @@
+{% component comments(id, host="persadon.com", username="sohrab") %}
 <section id="comments">
   <h2>کامنت‌ها</h2>
   <p>
     <a
-      href="https://{{ config.extra.mastodon.host }}/@{{ config.extra.mastodon.username }}/{{ id }}"
+      href="https://{{ host }}/@{{ username }}/{{ id }}"
       class="send-comment"
       >نظر خودتان را بنویسید!</a
     >
@@ -17,7 +18,7 @@
         Loading comments relies on JavaScript. Try enabling JavaScript and
         reloading, or visit
         <a
-          href="https://{{ config.extra.mastodon.host }}/@{{ config.extra.mastodon.username }}/{{ id }}"
+          href="https://{{ host }}/@{{ username }}/{{ id }}"
           >the original post</a
         >
         on Mastodon.
@@ -27,9 +28,10 @@
   <noscript>You need JavaScript to view the comments.</noscript>
   <script src="/comments/purify.min.js"></script>
   <script type="text/javascript">
-    let host = '{{ config.extra.mastodon.host }}';
-    let username = '{{ config.extra.mastodon.username }}';
+    let host = '{{ host }}';
+    let username = '{{ username }}';
     let id = '{{ id }}';
   </script>
   <script src="/comments/comments.js"></script>
 </section>
+{% endcomponent comments %}

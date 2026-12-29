@@ -1,109 +1,167 @@
-{% import "macros/date.html" as date_macros -%}
-{% import "macros/head.html" as head_macros -%}
-{% import "macros/menu.html" as menu_macros -%}
-{% import "macros/post.html" as post_macros -%}
-{% import "macros/title.html" as title_macros -%}
-
 <!DOCTYPE html>
 <html lang="{{ config.default_language | default(value='fa') }}" dir="rtl">
 
 <head>
-    <title>{%- block title %}{{ config.title }}{% endblock title -%}</title>
-    {{ head_macros::head(config=config) }}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noodp">
+    <meta name="theme-color" content="#FAF8F4">
 
-    {%- block open_graph %}{{ head_macros::open_graph(config=config) }}{% endblock open_graph -%}
+    <title>{%- block title %}{{ config.title }}{% endblock title -%}</title>
+
+    {%- block open_graph %}
+    <meta name="description" content="{{ config.description | safe }}">
+    <meta property="og:description" content="{{ config.description | safe }}">
+    <meta property="og:title" content="{{ config.title | safe }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ config.base_url | safe }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:description" content="{{ config.description | safe }}">
+    <meta name="twitter:title" content="{{ config.title | safe }}">
+    {%- endblock open_graph %}
 
     {%- if config.generate_feeds %}
         {%- for feed in config.feed_filenames %}
-            {%- if feed is containing('atom') %}
-                <link rel="alternate" type="application/atom+xml" title="{{ config.title }} Atom Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />
+            {%- if "atom" in feed %}
+                <link rel="alternate" type="application/atom+xml" title="{{ config.title }} Atom Feed" href="{{ get_url(path=feed, trailing_slash=false) | safe }}" />
             {%- endif %}
-
-            {%- if feed is containing('rss') %}
-                <link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS Feed" href="{{ get_url(path=feed, trailing_slash=false, lang=lang) | safe }}" />
+            {%- if "rss" in feed %}
+                <link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS Feed" href="{{ get_url(path=feed, trailing_slash=false) | safe }}" />
             {%- endif %}
-
         {%- endfor %}
     {%- endif -%}
 
-    {%- if config.extra.favicon %}
-        <link rel="shortcut icon" type="{{ config.extra.favicon_mimetype | default(value='image/x-icon') | safe }}" href="{{ config.extra.favicon | safe }}">
-    {% endif -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"></noscript>
 
-    {%- block extra_head %}
-    {% endblock extra_head -%}
+    <link rel="stylesheet" href="{{ get_url(path='style.css', trailing_slash=false) | safe }}">
+    <link id="giallo-light" rel="stylesheet" href="{{ get_url(path='giallo-light.css', trailing_slash=false) | safe }}" media="(prefers-color-scheme: light)">
+    <link id="giallo-dark" rel="stylesheet" href="{{ get_url(path='giallo-dark.css', trailing_slash=false) | safe }}" media="(prefers-color-scheme: dark)">
+
+    <script defer src="{{ get_url(path='theme.js', trailing_slash=false) | safe }}"></script>
+    <script defer src="{{ get_url(path='copy.js', trailing_slash=false) | safe }}"></script>
+    <script defer src="{{ get_url(path='progress.js', trailing_slash=false) | safe }}"></script>
+
+    {%- block extra_head %}{% endblock extra_head -%}
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">پرش به محتوا</a>
 <div id="progress-bar" class="progress" aria-hidden="true"></div>
-<div class="container">
-    {% block header %}
-    <header class="header">
-        <div class="header__bar">
-            <span class="header__prompt" aria-hidden="true">
-                <span class="header__user">{{ config.extra.mastodon.username | default(value='me') }}</span>@<span class="header__host">blog</span>:~$<span class="header__cursor"></span>
-            </span>
-            <span class="header__extra">
+
+<div class="shell">
+    <header class="site-header">
+        <div class="site-header__top">
+            <div class="brand">
+                {%- if section %}
+                    <h1 class="brand__title">
+                {%- else %}
+                    <div class="brand__title">
+                {%- endif %}
+                        <a href="{{ config.base_url | safe }}">{{ config.extra.logo_text | default(value=config.title) }}</a>
+                {%- if section %}
+                    </h1>
+                {%- else %}
+                    </div>
+                {%- endif %}
+                {%- if config.description %}
+                    <p class="brand__desc">{{ config.description }}</p>
+                {%- endif %}
+            </div>
+
+            <div class="site-actions">
                 {%- if config.generate_feeds %}
                     {%- set feed = config.feed_filenames | first | default(value='rss.xml') %}
-                    <a class="header__rss" href="{{ get_url(path=feed, trailing_slash=false) | safe }}">[rss]</a>
+                    <a class="action-link" href="{{ get_url(path=feed, trailing_slash=false) | safe }}">خوراک RSS</a>
                 {%- endif %}
-            </span>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="تغییر به پوسته تیره">
+                    <span class="theme-toggle__label">تیره</span>
+                </button>
+            </div>
         </div>
 
-        <div class="header__brand">
-            {%- if config.extra.logo_home_link %}
-                {% set logo_link = config.extra.logo_home_link %}
-            {% else %}
-                {% set logo_link = config.base_url %}
-            {% endif -%}
-            {%- if section %}
-                <h1 class="header__title">
-            {%- else %}
-                <div class="header__title">
-            {%- endif %}
-                    <a href="{{ logo_link | safe }}">{% block logo_content %}{{ config.extra.logo_text | default(value=config.title) }}{% endblock logo_content %}</a>
-            {%- if section %}
-                </h1>
-            {%- else %}
-                </div>
-            {%- endif %}
-            {%- if config.description %}
-                <p class="header__desc">{{ config.description }}</p>
-            {%- endif %}
-        </div>
-
-        {% block header_menu %}
-        {{ menu_macros::menu(config=config, current_path=current_path) }}
-        {% endblock header_menu %}
+        {%- if config.extra.menu_items %}
+        {%- set base = config.base_url | trim_end(pat="/") -%}
+        <nav class="site-nav" aria-label="منوی اصلی">
+            <ul class="site-nav__list">
+            {%- for item in config.extra.menu_items %}
+                {%- set abs_url = item.url | replace(from="$BASE_URL", to=base) -%}
+                {%- set is_active = false -%}
+                {%- if current_url is defined -%}
+                    {%- if abs_url == base -%}
+                        {%- if current_url == base ~ "/" or (current_path is defined and current_path == "/") -%}
+                            {%- set is_active = true -%}
+                        {%- endif -%}
+                    {%- elif current_url is starting_with(pat=abs_url) -%}
+                        {%- set is_active = true -%}
+                    {%- endif -%}
+                {%- endif -%}
+                <li class="site-nav__item{% if is_active %} is-active{% endif %}">
+                    {%- if item.newtab -%}
+                        <a href="{{ abs_url | safe }}" target="_blank" rel="noopener noreferrer">{{ item.name | safe }}</a>
+                    {%- else -%}
+                        <a href="{{ abs_url | safe }}">{{ item.name | safe }}</a>
+                    {%- endif -%}
+                </li>
+            {%- endfor %}
+            </ul>
+        </nav>
+        {%- endif %}
     </header>
-    {% endblock header %}
 
-    <div class="content">
+    <main id="main-content" class="site-main">
         {% block content %}
         <div class="posts">
             {%- if paginator %}
                 {%- set show_pages = paginator.pages -%}
+                {%- set is_first_page = paginator.current_index == 1 -%}
             {% else %}
                 {%- set show_pages = section.pages -%}
+                {%- set is_first_page = true -%}
             {% endif -%}
 
-            {%- for page in show_pages %}
-                <article class="post on-list" style="--i: {{ loop.index }}">
-                    {{ post_macros::header(page=page) }}
-                    {{ post_macros::content(page=page, summary=true, show_only_description=page.extra.show_only_description | default(value=false)) }}
+            {%- for p in show_pages %}
+                <article class="post-entry{% if is_first_page and loop.first %} post-entry--lead{% endif %}">
+                    <div class="post__meta">
+                        {%- if p.date %}
+                            <time class="post__date" datetime="{{ p.date | date(format="%Y-%m-%d") }}" dir="ltr">{{ p.date | date(format="%Y-%m-%d") }}</time>
+                        {%- endif %}
+                        {%- if p.taxonomies and p.taxonomies.tags %}
+                            <span class="post__tags">
+                                {%- for tag in p.taxonomies.tags %}
+                                    <a class="post__tag" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}" dir="auto">#{{ tag }}</a>
+                                {%- endfor %}
+                            </span>
+                        {%- endif %}
+                    </div>
+                    <h2 class="post__title"><a href="{{ p.permalink | safe }}">{{ p.title }}</a></h2>
+                    {%- if p.summary %}
+                        <div class="post-content post__summary">
+                            {{ p.summary | safe }}
+                        </div>
+                        <a class="post__more" href="{{ p.permalink | safe }}">ادامه مطلب</a>
+                    {%- elif p.description %}
+                        <div class="post-content post__summary">
+                            <p>{{ p.description | safe }}</p>
+                        </div>
+                        <a class="post__more" href="{{ p.permalink | safe }}">ادامه مطلب</a>
+                    {%- else %}
+                        <a class="post__more" href="{{ p.permalink | safe }}">خواندن مطلب</a>
+                    {%- endif %}
                 </article>
             {% endfor -%}
 
-            {%- if paginator %}
+            {%- if paginator and (paginator.previous or paginator.next) %}
                 <nav class="pagination" aria-label="صفحه‌بندی">
                     {%- if paginator.previous %}
-                        <a class="pgn prev" href="{{ paginator.previous | safe }}"><span aria-hidden="true">←</span> مطالب جدیدتر</a>
+                        <a class="pgn prev" href="{{ paginator.previous | safe }}">مطالب جدیدتر</a>
                     {%- else %}
                         <span class="pgn pgn--empty"></span>
                     {%- endif %}
                     {%- if paginator.next %}
-                        <a class="pgn next" href="{{ paginator.next | safe }}">مطالب قدیمی‌تر <span aria-hidden="true">→</span></a>
+                        <a class="pgn next" href="{{ paginator.next | safe }}">مطالب قدیمی‌تر</a>
                     {%- else %}
                         <span class="pgn pgn--empty"></span>
                     {%- endif %}
@@ -111,36 +169,27 @@
             {% endif -%}
         </div>
         {% endblock content %}
-    </div>
+    </main>
 
-    {% block footer %}
-    <footer class="footer">
-        <div class="footer__inner">
-            {%- if config.extra.copyright_html %}
-                <div class="copyright copyright--user">{{ config.extra.copyright_html | safe }}</div>
-            {%- else %}
-                {%- set this_year = date_macros::now_year() %}
-                <div class="copyright">
-                    {%- if config.extra.author %}
-                        <span>© {{ date_macros::fa_digits(num=this_year) }} {{ config.extra.author }}</span>
-                    {%- else %}
-                        <span>© {{ date_macros::fa_digits(num=this_year) }}</span>
-                    {%- endif %}
-                </div>
-                {%- if config.extra.footer and config.extra.footer.license %}
-                    <div class="footer__license">
-                        <a href="{{ config.extra.footer.license_url | default(value='#') }}" rel="license">{{ config.extra.footer.license }}</a>
-                        {%- if config.extra.footer.since %} · از {{ date_macros::fa_digits(num=config.extra.footer.since) }}{%- endif %}
-                    </div>
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="copyright">
+                {%- if config.extra.author %}
+                    <span>© {{ config.extra.author }}</span>
                 {%- endif %}
-                <div class="footer__powered">ساخته‌شده با <a href="https://www.getzola.org/">زولا</a></div>
-            {%- endif %}
+                {%- if config.extra.footer and config.extra.footer.license %}
+                    <span> · </span>
+                    <a href="{{ config.extra.footer.license_url | default(value='#') }}" rel="license">{{ config.extra.footer.license }}</a>
+                {%- endif %}
+                {%- if config.extra.footer and config.extra.footer.since %}
+                    <span> · از {{ config.extra.footer.since }}</span>
+                {%- endif %}
+            </div>
+            <div class="site-footer__powered">ساخته‌شده با <a href="https://www.getzola.org/">زولا</a></div>
         </div>
     </footer>
-    {% endblock footer %}
 </div>
-{%- block extra_body %}
-{% endblock extra_body -%}
+{%- block extra_body %}{% endblock extra_body -%}
 </body>
 
 </html>

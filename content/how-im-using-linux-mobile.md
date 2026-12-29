@@ -91,4 +91,4 @@ author="سهراب بهدانی"
 <div>
 <meta name="fediverse:creator" content="@sohrab@bsd.cafe">
 </div>
-{{ comments(id="115384749348760058") }}
+{{ <comments id="115384749348760058" /> }}
