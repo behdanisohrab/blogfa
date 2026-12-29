@@ -36,13 +36,13 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"></noscript>
 
-    <link rel="stylesheet" href="{{ get_url(path='style.css', trailing_slash=false) | safe }}">
-    <link id="giallo-light" rel="stylesheet" href="{{ get_url(path='giallo-light.css', trailing_slash=false) | safe }}" media="(prefers-color-scheme: light)">
-    <link id="giallo-dark" rel="stylesheet" href="{{ get_url(path='giallo-dark.css', trailing_slash=false) | safe }}" media="(prefers-color-scheme: dark)">
+    <link rel="stylesheet" href="{{ get_url(path='style.css', trailing_slash=false, cachebust=true) | safe }}">
+    <link id="giallo-light" rel="stylesheet" href="{{ get_url(path='giallo-light.css', trailing_slash=false, cachebust=true) | safe }}" media="(prefers-color-scheme: light)">
+    <link id="giallo-dark" rel="stylesheet" href="{{ get_url(path='giallo-dark.css', trailing_slash=false, cachebust=true) | safe }}" media="(prefers-color-scheme: dark)">
 
-    <script defer src="{{ get_url(path='theme.js', trailing_slash=false) | safe }}"></script>
-    <script defer src="{{ get_url(path='copy.js', trailing_slash=false) | safe }}"></script>
-    <script defer src="{{ get_url(path='progress.js', trailing_slash=false) | safe }}"></script>
+    <script defer src="{{ get_url(path='theme.js', trailing_slash=false, cachebust=true) | safe }}"></script>
+    <script defer src="{{ get_url(path='copy.js', trailing_slash=false, cachebust=true) | safe }}"></script>
+    <script defer src="{{ get_url(path='progress.js', trailing_slash=false, cachebust=true) | safe }}"></script>
 
     {%- block extra_head %}{% endblock extra_head -%}
 </head>

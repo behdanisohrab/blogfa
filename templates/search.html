@@ -16,7 +16,7 @@
             <ul id="search-results" class="search__results"></ul>
         </div>
 
-        <script>window.SEARCH_URL = "{{ get_url(path='search_index.fa.json', trailing_slash=false) | safe }}";</script>
-        <script defer src="{{ get_url(path='search.js', trailing_slash=false) | safe }}"></script>
+        <script>window.SEARCH_URL = "{{ get_url(path='search_index.fa.json', trailing_slash=false, cachebust=true) | safe }}";</script>
+        <script defer src="{{ get_url(path='search.js', trailing_slash=false, cachebust=true) | safe }}"></script>
     </article>
 {% endblock content %}
